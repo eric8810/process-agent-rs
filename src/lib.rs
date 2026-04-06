@@ -7,11 +7,11 @@
 //! # Example
 //!
 //! ```no_run
-//! use process_agent::{Backend, Config, ExecOptions, Session};
+//! use process_agent::{new, Config, ExecOptions, MessageType};
 //!
 //! #[tokio::main]
 //! async fn main() -> Result<(), Box<dyn std::error::Error>> {
-//!     let backend = process_agent::new("claude", Config::default())?;
+//!     let backend = new("claude", Config::default())?;
 //!
 //!     let mut session = backend.execute(
 //!         "Write a hello world in Rust",
@@ -25,7 +25,7 @@
 //!     // Stream messages
 //!     while let Some(msg) = session.recv().await {
 //!         match msg {
-//!             MessageType::Text(content) => print!("{}", content),
+//!             MessageType::Text { content } => print!("{}", content),
 //!             MessageType::ToolUse { tool, .. } => {
 //!                 println!("\n[tool: {}]", tool);
 //!             }
